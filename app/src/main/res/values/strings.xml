@@ -11,6 +11,12 @@
     <string name="cancel_button">Cancel Scan</string>
     <string name="status_label">SCAN STATUS</string>
     <string name="status_ready">Ready to scan</string>
+    <string name="advanced_settings_title">Advanced Settings</string>
+    <string name="advanced_settings_hint">Additional OSINT modules and crawl configuration</string>
+    <string name="advanced_settings_show">Show advanced settings</string>
+    <string name="advanced_settings_hide">Hide advanced settings</string>
+    <string name="reset_defaults">Reset to Defaults</string>
+    <string name="defaults_restored">Default scan options restored.</string>
     <string name="section_basic">Basic Collection</string>
     <string name="section_basic_hint">Public identity signals and page data</string>
     <string name="option_emails">Email Addresses</string>

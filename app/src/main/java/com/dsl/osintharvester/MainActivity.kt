@@ -73,6 +73,9 @@ class MainActivity : AppCompatActivity() {
     /* UI pro hloubku skenování */
     private lateinit var depthSeekBar: SeekBar
     private lateinit var depthLabel: TextView
+    private lateinit var advancedSettingsToggle: Button
+    private lateinit var resetDefaultsButton: Button
+    private lateinit var advancedSettingsContent: View
 
     /* Síť a data */
     private val client = OkHttpClient.Builder()
@@ -195,6 +198,21 @@ class MainActivity : AppCompatActivity() {
 
         depthSeekBar = findViewById(R.id.depth_seekbar)
         depthLabel = findViewById(R.id.depth_label)
+        advancedSettingsToggle = findViewById(R.id.advanced_settings_toggle)
+        resetDefaultsButton = findViewById(R.id.reset_defaults_button)
+        advancedSettingsContent = findViewById(R.id.advanced_settings_content)
+
+        advancedSettingsToggle.setOnClickListener {
+            val expanded = advancedSettingsContent.visibility != View.VISIBLE
+            advancedSettingsContent.visibility = if (expanded) View.VISIBLE else View.GONE
+            advancedSettingsToggle.setText(
+                if (expanded) R.string.advanced_settings_hide else R.string.advanced_settings_show
+            )
+        }
+
+        resetDefaultsButton.setOnClickListener {
+            resetScanOptionsToDefaults()
+        }
 
         depthSeekBar.max = DEPTH_LIMIT - 1
         depthSeekBar.progress = 0
@@ -208,6 +226,24 @@ class MainActivity : AppCompatActivity() {
             override fun onStartTrackingTouch(seekBar: SeekBar?) {}
             override fun onStopTrackingTouch(seekBar: SeekBar?) {}
         })
+    }
+
+    /**
+     * Restores the original, non-persistent scan-option defaults.
+     * All optional modules start unchecked and crawl depth returns to one.
+     */
+    private fun resetScanOptionsToDefaults() {
+        listOf(
+            emailsCk, phonesCk, socialCk, metaCk, commentsCk, headersCk,
+            subdomainsCk, deepCrawlCk, waybackCk, reverseIpCk, dnsRecordsCk,
+            rdapCk, fileDetectCk, apiKeysCk, errorCk, sslCk, directoriesCk,
+            robotsTxtCk
+        ).forEach { it.isChecked = false }
+
+        depthSeekBar.progress = 0
+        MAX_DEPTH = 1
+        depthLabel.text = getString(R.string.crawl_depth, MAX_DEPTH)
+        statusText.text = getString(R.string.defaults_restored)
     }
 
     /**
